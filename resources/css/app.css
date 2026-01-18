@@ -1,0 +1,199 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* Google Fonts - Cairo Arabic Font */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap');
+
+@theme {
+    --font-sans: 'Cairo', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    
+    /* Primary Colors */
+    --color-primary-50: #e6f7fb;
+    --color-primary-100: #cceff7;
+    --color-primary-200: #99dfef;
+    --color-primary-300: #66cfe7;
+    --color-primary-400: #33bfdf;
+    --color-primary-500: #0099cc;
+    --color-primary-600: #007aa3;
+    --color-primary-700: #005c7a;
+    --color-primary-800: #003d52;
+    --color-primary-900: #001f29;
+    
+    /* Accent Orange */
+    --color-accent-50: #fff3ed;
+    --color-accent-100: #ffe7db;
+    --color-accent-200: #ffcfb7;
+    --color-accent-300: #ffb793;
+    --color-accent-400: #ff9f6f;
+    --color-accent-500: #ff6b35;
+    --color-accent-600: #cc562a;
+    --color-accent-700: #994020;
+    --color-accent-800: #662b15;
+    --color-accent-900: #33150b;
+}
+
+/* RTL Support */
+html[dir="rtl"] {
+    direction: rtl;
+}
+
+/* Custom Styles */
+.hero-gradient {
+    background: linear-gradient(135deg, rgba(0, 153, 204, 0.85) 0%, rgba(0, 122, 163, 0.9) 100%);
+}
+
+.card-hover {
+    transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, #0099cc 0%, #005c7a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Status Badge */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.status-pending {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.status-completed {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.status-in-progress {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+/* Smooth Scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom Button Styles */
+.btn-primary {
+    background: linear-gradient(135deg, #0099cc 0%, #007aa3 100%);
+    color: white;
+    padding: 0.75rem 2rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 153, 204, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 153, 204, 0.4);
+}
+
+.btn-secondary {
+    background: white;
+    color: #0099cc;
+    padding: 0.75rem 2rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 2px solid white;
+}
+
+.btn-secondary:hover {
+    background: transparent;
+    color: white;
+}
+
+.btn-outline {
+    background: transparent;
+    color: #0099cc;
+    padding: 0.75rem 2rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 2px solid #0099cc;
+}
+
+.btn-outline:hover {
+    background: #0099cc;
+    color: white;
+}
+
+/* Section Styles */
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1f2937;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(135deg, #0099cc 0%, #007aa3 100%);
+    margin: 1rem auto 0;
+    border-radius: 2px;
+}
+
+/* Achievement Card Image */
+.achievement-img {
+    transition: transform 0.5s ease;
+}
+
+.achievement-card:hover .achievement-img {
+    transform: scale(1.05);
+}
+
+/* Stats Counter Animation */
+@keyframes countUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stat-number {
+    animation: countUp 0.8s ease-out forwards;
+}
+
+/* CTA Section */
+.cta-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+/* Footer Links */
+.footer-link {
+    color: #6b7280;
+    transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+    color: #0099cc;
+}
