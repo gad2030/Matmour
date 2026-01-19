@@ -22,11 +22,16 @@ class CitizenRequest extends Model
         'status',
         'submitter_name',
         'submitter_email',
+        'ip_address',
+        'latitude',
+        'longitude',
+        'is_approved',
     ];
 
     protected $casts = [
         'visibility' => 'string',
         'status' => 'string',
+        'is_approved' => 'boolean',
     ];
 
     /**

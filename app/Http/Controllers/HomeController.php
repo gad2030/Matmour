@@ -24,6 +24,7 @@ class HomeController extends Controller
         // Get recent public requests
         $recentRequests = CitizenRequest::with(['category'])
             ->where('visibility', 'public')
+            ->where('is_approved', true)
             ->latest()
             ->limit(6)
             ->get();
@@ -32,5 +33,18 @@ class HomeController extends Controller
         $categories = Category::all();
 
         return view('welcome', compact('stats', 'recentRequests', 'categories'));
+    }
+
+    public function map()
+    {
+        // Heatmap Data (Public Approved Requests only)
+        $heatmapData = CitizenRequest::where('is_approved', true)
+            ->where('visibility', 'public')
+            ->whereNotNull('latitude')
+            ->whereNotNull('longitude')
+            ->get(['latitude', 'longitude'])
+            ->map(fn($req) => [$req->latitude, $req->longitude]);
+
+        return view('map', compact('heatmapData'));
     }
 }

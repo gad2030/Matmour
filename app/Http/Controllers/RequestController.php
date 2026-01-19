@@ -16,6 +16,7 @@ class RequestController extends Controller
     {
         $requests = CitizenRequest::with(['category', 'user', 'images'])
             ->where('visibility', 'public')
+            ->where('is_approved', true)
             ->latest()
             ->paginate(12);
 
@@ -49,6 +50,7 @@ class RequestController extends Controller
         ]);
 
         // Create the request
+        // Create the request
         $citizenRequest = CitizenRequest::create([
             'user_id' => auth()->id(),
             'category_id' => $validated['category_id'] ?? null,
@@ -58,6 +60,9 @@ class RequestController extends Controller
             'submitter_name' => $validated['submitter_name'] ?? null,
             'submitter_email' => $validated['submitter_email'] ?? null,
             'status' => 'pending',
+            'ip_address' => $request->ip(),
+            'latitude' => $request->input('latitude'),
+            'longitude' => $request->input('longitude'),
         ]);
 
         // Handle image uploads
@@ -87,6 +92,16 @@ class RequestController extends Controller
         ]);
     }
 
+    public function myRequests()
+    {
+        $requests = CitizenRequest::where('user_id', auth()->id())
+            ->with(['category'])
+            ->latest()
+            ->paginate(10);
+
+        return view('requests.my-requests', compact('requests'));
+    }
+
     /**
      * API: Get recent public requests
      */
@@ -94,6 +109,7 @@ class RequestController extends Controller
     {
         $requests = CitizenRequest::with(['category'])
             ->where('visibility', 'public')
+            ->where('is_approved', true)
             ->latest()
             ->limit(6)
             ->get();

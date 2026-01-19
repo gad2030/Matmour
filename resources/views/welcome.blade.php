@@ -20,9 +20,18 @@
                     <span class="text-xl font-bold gradient-text">صوتك يوصل</span>
                 </div>
 
-                <!-- Navigation -->
                 <nav class="hidden md:flex items-center gap-8">
-                    <a href="#home" class="text-gray-600 hover:text-primary-500 transition-colors font-medium">الرئيسية</a>
+                    <a href="{{ route('home') }}"
+                        class="text-gray-600 hover:text-primary-500 transition-colors font-medium">الرئيسية</a>
+                    <a href="{{ route('map') }}"
+                        class="text-gray-600 hover:text-primary-500 transition-colors font-medium relative group">
+                        <span class="relative z-10">خريطة البحيرة</span>
+                        <span class="absolute -top-1 -right-2 w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
+                    </a>
+                    @auth
+                        <a href="{{ route('requests.my') }}"
+                            class="text-gray-600 hover:text-primary-500 transition-colors font-medium">طلباتي</a>
+                    @endauth
                     <a href="#requests"
                         class="text-gray-600 hover:text-primary-500 transition-colors font-medium">الطلبات</a>
                     <a href="#achievements"
@@ -33,8 +42,9 @@
 
                 <!-- Auth Buttons -->
                 <div class="flex items-center gap-3">
-                    <a href="#" class="text-gray-600 hover:text-primary-500 transition-colors font-medium">Login</a>
-                    <a href="#" class="btn-primary text-sm px-4 py-2">Submit Request</a>
+                    <a href="{{ route('login') }}"
+                        class="text-gray-600 hover:text-primary-500 transition-colors font-medium">سجل حساب</a>
+                    <a href="{{ route('requests.create') }}" class="btn-primary text-sm px-4 py-2">ارسل طلب</a>
                 </div>
             </div>
         </div>
@@ -70,7 +80,7 @@
                         </svg>
                         ابدأ مجاناً مع انشئ حساب
                     </a>
-                    <a href="#requests"
+                    <a href="{{ route('requests.create') }}"
                         class="bg-accent-500 hover:bg-accent-600 text-white px-6 py-3 rounded-lg font-semibold transition-all inline-flex items-center gap-2">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -142,6 +152,120 @@
                     </div>
                     <div class="stat-number text-4xl font-bold text-purple-500 mb-2">95%</div>
                     <p class="text-gray-600 font-medium">نسبة الرضا</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-12 items-start max-w-6xl mx-auto">
+                <!-- Profile Card -->
+                <div class="w-full lg:w-1/3 bg-white rounded-3xl shadow-xl p-8 text-center border border-gray-100">
+                    <div class="relative w-48 h-48 mx-auto mb-6">
+                        <div class="absolute inset-0 bg-primary-100 rounded-full"></div>
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80"
+                            alt="Ahmed Al-Mohammad"
+                            class="relative z-10 w-full h-full object-cover rounded-full border-4 border-white shadow-lg">
+                    </div>
+                    <h2 class="text-3xl font-bold text-primary-600 mb-2">أحمد المحمد</h2>
+                    <p class="text-lg font-medium text-gray-500 mb-6">نائب الدائرة الأولى</p>
+                    <p class="text-gray-600 leading-relaxed mb-8">
+                        مدافع قوي عن العدالة الاجتماعية والتنمية المستدامة. يسعى لتعزيز جودة الحياة للمواطنين من خلال العمل
+                        التشريعي الفعال والمشاركة المجتمعية.
+                    </p>
+                    <a href="#" class="btn-primary w-full inline-flex items-center justify-center gap-2 py-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                            </path>
+                        </svg>
+                        عرض السيرة الذاتية المفصلة
+                    </a>
+                </div>
+
+                <!-- Career Details -->
+                <div class="w-full lg:w-2/3">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-10 text-right">مسيرتي المهنية والبرلمانية</h2>
+
+                    <div class="space-y-10">
+                        <!-- Education -->
+                        <div>
+                            <h3 class="text-2xl font-bold text-primary-500 mb-4 flex items-center gap-2 justify-end">
+                                التعليم
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 14l9-5-9-5-9 5 9 5z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z">
+                                    </path>
+                                </svg>
+                            </h3>
+                            <ul class="space-y-3 text-right">
+                                <li class="text-gray-600 text-lg flex items-center gap-3 justify-end">
+                                    بكالوريوس في القانون، جامعة القاهرة، 2005
+                                    <div class="w-2 h-2 bg-primary-400 rounded-full"></div>
+                                </li>
+                                <li class="text-gray-600 text-lg flex items-center gap-3 justify-end">
+                                    ماجستير في العلوم السياسية، جامعة السوربون، 2010
+                                    <div class="w-2 h-2 bg-primary-400 rounded-full"></div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Professional Experience -->
+                        <div>
+                            <h3 class="text-2xl font-bold text-primary-500 mb-4 flex items-center gap-2 justify-end">
+                                الخبرات الوظيفية الرئيسية
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                                    </path>
+                                </svg>
+                            </h3>
+                            <ul class="space-y-3 text-right">
+                                <li class="text-gray-600 text-lg flex items-center gap-3 justify-end">
+                                    مستشار قانوني في وزارة العدل (2010-2015)
+                                    <div class="w-2 h-2 bg-primary-400 rounded-full"></div>
+                                </li>
+                                <li class="text-gray-600 text-lg flex items-center gap-3 justify-end">
+                                    محام مسجل متخصص في قضايا حقوق الإنسان (2015-2019)
+                                    <div class="w-2 h-2 bg-primary-400 rounded-full"></div>
+                                </li>
+                                <li class="text-gray-600 text-lg flex items-center gap-3 justify-end">
+                                    أستاذ زائر في كلية الحقوق بجامعة الكويت (2018-2019)
+                                    <div class="w-2 h-2 bg-primary-400 rounded-full"></div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Parliamentary Tasks -->
+                        <div>
+                            <h3 class="text-2xl font-bold text-primary-500 mb-4 flex items-center gap-2 justify-end">
+                                المهام البرلمانية
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4">
+                                    </path>
+                                </svg>
+                            </h3>
+                            <ul class="space-y-3 text-right">
+                                <li class="text-gray-600 text-lg flex items-center gap-3 justify-end">
+                                    رئيس لجنة الشؤون التشريعية والقانونية (2020-الآن)
+                                    <div class="w-2 h-2 bg-primary-400 rounded-full"></div>
+                                </li>
+                                <li class="text-gray-600 text-lg flex items-center gap-3 justify-end">
+                                    عضو في لجنة التنمية الاقتصادية والاجتماعية (2019-الآن)
+                                    <div class="w-2 h-2 bg-primary-400 rounded-full"></div>
+                                </li>
+                                <li class="text-gray-600 text-lg flex items-center gap-3 justify-end">
+                                    مقرر لجنة حقوق الإنسان (2019-2021)
+                                    <div class="w-2 h-2 bg-primary-400 rounded-full"></div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -432,7 +556,7 @@
             <p class="text-gray-600 text-lg mb-8 max-w-2xl mx-auto">
                 لا تتردد في رفع صوتك. مساهمتك تحدث فرقاً حقيقياً في مجتمعك.
             </p>
-            <a href="#" class="btn-primary inline-flex items-center gap-2 text-lg px-8 py-4">
+            <a href="{{ route('requests.create') }}" class="btn-primary inline-flex items-center gap-2 text-lg px-8 py-4">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6">
                     </path>
